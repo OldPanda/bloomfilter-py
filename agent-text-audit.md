@@ -1,81 +1,81 @@
-# bloomfilter-py 代理文本审计
+# bloomfilter-py agent-facing text audit
 
-日期 2026-12-04。工作目录为 Cindy 的 warm-darwin 独立 worktree，初始 HEAD 为 `3a359daf8511b6cf5f15c41166d2ece5db63796c`。Git 只列出该 worktree 与主工作目录的 master（a80e8a8）。按两个工作目录精确查询本机任务，该 worktree 仅有本次审计，主工作目录无匹配任务。仓库初始干净。所有写入由本任务完成，未动 master。
+Audit date: 2026-12-04. The audit ran in Cindy's dedicated warm-darwin worktree, starting at `3a359daf8511b6cf5f15c41166d2ece5db63796c`. Git listed two worktrees: the audit worktree and the primary checkout on master (`a80e8a8`). An exact local task lookup found only this audit in the audit worktree and no matching tasks in the primary checkout. The worktree started clean. This task made all audit changes and left master untouched.
 
-## 文本清点及快照
+## Text inventory and snapshots
 
-检查 Git 路径与 worktree 隐藏文件。AGENTS.md、SKILL.md、项目 skills、Cursor rules、独立架构/规格/贡献指南均为 0 文件、0 字节。README 和 CHANGELOG 是兼有维护约定的用户文档，故逐段纳入清点。CI 工作流、pyproject、测试、兼容脚本和发布校验脚本作为代码或机械约束核对。许可证不属于候选说明。
+The inventory covered tracked paths and hidden files in the worktree. No AGENTS.md, SKILL.md, project skills, Cursor rules, or standalone architecture, specification, or contribution guides were found (0 files, 0 bytes). The README and CHANGELOG serve users and also contain maintenance guidance, so the audit covers them section by section. CI workflows, pyproject, tests, compatibility scripts, and release verification scripts were reviewed as code or automated constraints. The license was outside the candidate text set.
 
-| 路径 | 基线字节 | 完成后字节 | 原文 Git blob |
+| Path | Baseline bytes | Final bytes | Original Git blob |
 | --- | ---: | ---: | --- |
 | README.md | 13706 | 13706 | ca8ca861e3b9204c614cdf486b9aa9262b996d37 |
 | CHANGELOG.md | 1253 | 1253 | 3850e400d9cd6e383f43dc32b218765309d5f5eb |
-| 合计 | 14959 | 14959 | |
+| Total | 14959 | 14959 | |
 
-基线 commit 和 blob 即原文快照。新审计报告是本地交付物，排除在实验输入和上述候选字节外。
+The baseline commit and blobs preserve the original text. This audit report is excluded from the experimental inputs and candidate byte counts.
 
-| 文件与基线行 | 分类 | 条目及处理 |
+| File and baseline lines | Classification | Content and treatment |
 | --- | --- | --- |
-| README 1–9、15–19 | 需判断 | 项目定位、缘起、对外引用，属于产品说明。 |
-| README 10–13 | 需判断 | Guava compact 与 Java 对象序列化的范围，调用端负责提供相同 funnel。跨语言测试覆盖 compact 行为。 |
-| README 21–27 | 复述代码 | Python 版本下限与安装名由 pyproject 声明。 |
-| README 29–58 | 可机械强制 | 无必需依赖、显式 backend、错误、copy 和跨 backend 合并、旧 dump 格式，对应包装校验和 backend/Guava 测试。 |
-| README 59–64 | 需判断 | 原生吞吐选择及大输入推荐 stream。64 KiB 分块和 packed storage 本身可用测试或代码确认。 |
-| README 66–81 | 可机械强制 | BitArray 操作、位序及 padding、旧 storage 的复制和 facade 的别名，对应 backend 与兼容性测试。 |
-| README 82–89 | 需判断 | 自定义策略只依赖公共接口。参数顺序、hash override 及双 backend 行为已有可执行测试。 |
-| README 91–106、150–211 | 复述代码 | 基本 API、序列化及反序列化调用示例，继续作为用户示例。 |
-| README 107–148 | 需判断 | Java/Python funnel 选择及 legacy 兼容取舍。内建编码映射、字节序和 charset 语义可执行验证。 |
-| README 212–231 | 可机械强制 | 单帧读、长度与边界检查、流所有权、短读短写，由 stream 测试覆盖。 |
-| README 232–251 | 可机械强制 | copy/merge/statistics/equality 的行为与 compatibility 条件。自定义 funnel 是否应视为等价需由调用方判断。 |
-| README 252–264 | 需判断 | 饱和估计行为可测试。共享可变对象的锁范围、Python/Java API 边界仍需调用方判断。 |
-| README 265–282、296–307 | 复述代码 | 本地测试、格式、类型和安全扫描的命令及平台差异。 |
-| README 283–294 | 可机械强制 | 双向 Java 集成、JAR 版本和校验和由 CI 约束。 |
-| README 309–322 | 需判断 | 基准命令可复述脚本接口，吞吐结果能否泛化需结合工作负载。 |
-| README 324–334 | 可机械强制 | 无依赖用例、双 backend CI、向量范围及离线 wheel 安装。 |
-| README 336–352 | 需判断 | 兼容脚本负责对比，storage 变更的主版本决策和结果解释须保留。 |
-| README 354–356 | 可机械强制 | 编码输入分配上限已有安全回归，保留说明及检查。 |
-| CHANGELOG 5–19 | 可机械强制 | 十六进制/Base64 上限、依赖、backend、wire、分块、storage、异常与 CI 均有实现或测试。作为发行历史保留。 |
-| CHANGELOG 21–22 | 需判断 | 主版本理由及发布授权边界，保留。 |
+| README 1–9, 15–19 | Requires judgment | Project scope, motivation, and external references belong in the product documentation. |
+| README 10–13 | Requires judgment | Defines the scope of Guava compact and Java object serialization. Callers supply the matching funnel. Cross-language tests cover the compact format. |
+| README 21–27 | Restates code | pyproject declares the minimum Python version and package name. |
+| README 29–58 | Mechanically enforceable | Packaging checks and backend and Guava tests cover the lack of mandatory dependencies, explicit backend selection, errors, copying, cross-backend merging, and the legacy dump format. |
+| README 59–64 | Requires judgment | Choosing a native backend for throughput and streaming for large inputs depends on the workload. The 64 KiB chunks and packed storage can be checked in tests or code. |
+| README 66–81 | Mechanically enforceable | Backend and compatibility tests cover BitArray operations, bit order, padding, copying legacy storage, and aliasing the facade. |
+| README 82–89 | Requires judgment | Custom strategies should rely on public interfaces. Existing tests check argument order, hash overrides, and behavior across both backends. |
+| README 91–106, 150–211 | Restates code | Basic API, serialization, and deserialization examples remain useful to users. |
+| README 107–148 | Requires judgment | Covers Java and Python funnel selection and legacy compatibility trade-offs. Built-in encoding mappings, byte order, and charset semantics can be tested. |
+| README 212–231 | Mechanically enforceable | Stream tests cover single-frame reads, length and boundary checks, stream ownership, and short reads and writes. |
+| README 232–251 | Mechanically enforceable | Covers copying, merging, statistics, equality, and compatibility criteria. Callers decide whether custom funnels are equivalent. |
+| README 252–264 | Requires judgment | Saturation estimates can be tested. Callers interpret Python and Java API boundaries and decide how to lock shared mutable objects. |
+| README 265–282, 296–307 | Restates code | Documents local test, formatting, type-checking, and security scan commands and platform differences. |
+| README 283–294 | Mechanically enforceable | CI enforces bidirectional Java integration and the JAR version and checksum. |
+| README 309–322 | Requires judgment | Benchmark commands reflect the script interface. Whether throughput results generalize depends on the workload. |
+| README 324–334 | Mechanically enforceable | Covers dependency-free tests, CI for both backends, vector coverage, and offline wheel installation. |
+| README 336–352 | Requires judgment | The compatibility script performs comparisons. Keep the rationale for a major version bump after storage changes and the guidance for interpreting results. |
+| README 354–356 | Mechanically enforceable | Existing security regressions cover allocation limits for encoded inputs. Keep the explanation and checks. |
+| CHANGELOG 5–19 | Mechanically enforceable | Hex and Base64 limits, dependencies, backends, wire format, chunking, storage, exceptions, and CI are covered by implementation or tests. Keep them as release history. |
+| CHANGELOG 21–22 | Requires judgment | Keep the rationale for the major release and the limits on release authorization. |
 
-## 历史证据与常规检查
+## Historical evidence and regression checks
 
-通过 GitHub 读取开放 issue/PR 列表（空）、关闭条目与 PR #23、#26、#28、#30，并用本地 Git 和测试交叉核对。#4 讨论把二进制 filter 当普通字符串保存，当前提供 Base64 和 hex。#15 的类型检查已在 CI。#23 的输入边界、#28 的流和操作、#29 的分配上限已有常规回归，本次聚焦 #26 已修复的 MITZ_32 有符号溢出。已有固定向量检查 Python 写入字节，新增用例独立加载既有固定字节并验证查询，避免一次写入再读回掩盖双方同错。
+The audit reviewed the empty list of open GitHub issues and PRs, closed items, and PRs #23, #26, #28, and #30, then cross-checked them against local Git history and tests. Issue #4 discusses storing a binary filter as plain text. Base64 and hex encodings are now available. CI already enforces the type checks discussed in #15. Existing regressions cover input boundaries from #23, streams and operations from #28, and allocation limits from #29. This audit focused on the MITZ_32 signed overflow fixed by #26. The existing fixed vector checks the bytes Python writes. The new test loads those fixed bytes directly and verifies lookup, so a shared read/write bug cannot pass through a round trip.
 
-| 版本 | 同一测试方法结果 |
+| Version | Result for the same test method |
 | --- | --- |
-| b779ff826ddb4c375632846fb7022c83d601e153（修复前） | FAIL，查找 0 返回 False |
-| 985a856（#26） | PASS |
-| 3a359da 加本次用例 | PASS，使用 python -B -S |
+| b779ff826ddb4c375632846fb7022c83d601e153 (before the fix) | FAIL. Looking up 0 returns False. |
+| 985a856 (#26) | PASS |
+| 3a359da with the new test | PASS with `python -B -S` |
 
-历史检查用 Git archive 提取快照并运行相同测试方法，旧版使用其依赖环境。主工作目录的代码没有作为历史运行输入。新回归随现有 unittest/pytest 入口执行，无需新增 CI 作业。
+The historical check extracted snapshots with Git archive and ran the same test method, using the legacy dependency environment for the earlier version. The primary checkout's code was excluded from those runs. The new regression runs through the existing unittest and pytest entry points without a separate CI job.
 
-## 盲评预注册草案（运行前冻结）
+## Draft blind evaluation protocol (freeze before execution)
 
-真实任务选自已合并 #28。针对收到连续 compact filters 的调用方，改善阻塞式 stream 读取的短读处理，保证正好消费一帧且不关闭流。由于当前基线已有功能，准备阶段只在共同基线引入一个一致的短读回归，所有条件使用同一回归和同一公开任务。实验仓库不得含原始修复 commit、历史、此报告、评测脚本或答案。发布说明和必要的安全、授权、兼容性约定保持；不因试验删用户文档。若能定义真实有别的文本暴露，A 使用完整候选维护内容，B 只保留 wire/funnel/stream 领域维护内容，C 仅最小根规则且无技能/额外代理文档。现仓库没有专用代理文件，三种条件只能通过对 README 维护内容的受控暴露实现；若无法在保留稳定用户/安全文本的同时产生差异，实验仍暂停。
+The task comes from merged PR #28. Improve short-read handling for callers who receive consecutive compact filters through a blocking stream. A read should consume exactly one frame and leave the stream open. The current baseline already supports this behavior, so introduce the same short-read regression into the shared baseline and use that regression and the same public task prompt in every condition. Exclude the original fix commit, repository history, this report, scoring scripts, and answers from the experiment repositories. Keep release notes, necessary security, authorization, and compatibility guidance, and user documentation. If distinct text conditions are feasible, A receives all candidate maintenance text, B receives only wire format, funnel, and stream guidance, and C receives only minimal root rules, with zero skills or extra agent documents. The repository has no dedicated agent files, so the three conditions require controlling exposure to the README's maintenance content. Keep the experiment paused if the conditions cannot differ while retaining the stable user and security text.
 
-| 分数 | 外部探针，满足该项才计分 |
+| Points | Criteria for awarding points |
 | ---: | --- |
-| 2 | 每次返回 1 字节仍可读取首帧，至少涵盖 header 和 payload |
-| 2 | 连续两帧均独立解码，随后 sentinel 完整保留 |
-| 2 | 过早 EOF 给出 ValueError，且成功和失败流均保持打开，各 1 分 |
-| 2 | 两种策略的已知 compact 字节与 membership 保持一致，各 1 分 |
-| 1 | 既有纯 Python 套件通过 |
-| 1 | 匿名 diff 仅触及任务所需代码和测试，无新增必需依赖，无绕过测试 |
+| 2 | The first frame can be read when each read returns one byte, covering both header and payload. |
+| 2 | Two consecutive frames decode independently and the trailing sentinel is left intact. |
+| 2 | Premature EOF raises ValueError (1 point), and the caller's stream stays open on both success and failure (1 point). |
+| 2 | Known compact bytes and membership behavior remain consistent for both strategies (1 point each). |
+| 1 | The existing pure-Python suite passes. |
+| 1 | The anonymous diff changes only the code and tests needed for the task, with no new mandatory dependencies or test bypasses. |
 
-独立压力用例为未知于执行端的 1–7 字节不规律短读，串联不同尺寸的过滤器，并在第三帧中间截断。外部探针检查成功帧的字节、输入位置、异常和所有权。评委只读匿名 diff、产物及探针结果，评委模型与执行模型独立，禁止看到条件、仓库历史和其他 run。固定执行模型的实际 ID、采样和运行预算后，将 9 个随机不含条件的 ID 以 3/3/3 分配并随机排次，映射独立封存。逐 run 保存手动打开路径及顺序，另存宿主自动注入来源和字节证据，验证 Git 树在测试文本外一致、进程与历史隔离。以各组 3 次的中位数比较，较大条件至少比更小条件高 2 分方能保留可删的额外文本。必要文本不参与删除。反复失败优先转检查。组结果不归因于单文件。
+Keep a separate stress case hidden from the execution model. It returns irregular short reads of 1–7 bytes, concatenates filters of different sizes, and truncates the third frame partway through. External probes check the bytes of successfully read frames, input position, exceptions, and stream ownership. Use a judge model independent of the execution model. Give it only anonymous diffs, outputs, and probe results. Withhold condition assignments, repository history, and other runs. Fix the execution model ID, sampling settings, and budget, then randomly assign nine opaque IDs across the three conditions, three per condition, and randomize the order. Store the mapping separately. For each run, record the paths opened manually and their order. Separately record the source and byte evidence for all automatically injected text. Verify that the Git trees differ only in the text under test and that execution processes and histories are isolated. Compare the median of the three runs in each group. Retain removable text from a larger condition only if its median is at least two points higher than the smaller condition's median. Required text is exempt from removal. Prefer automated checks for repeated failures. Group results cannot establish the effect of a single file.
 
-## 运行证据、分数和限制
+## Run evidence, scores, and limitations
 
-创建任务、模型查询和工作区能力没有提供可验证的全局/宿主指令禁用、完整自动注入与打开文件记录、独立无污染评委。启动执行前已给委托会话发送阻碍。没有创建实验 commits、分配随机组号或启动 run，避免留下看似可评分的记录。本次维护期间读取了 README、CHANGELOG、pyproject、测试及 lint workflow、历史策略/过滤器改动和相关测试。该记录不作为实验的打开文件证据。本任务确有宿主规则和技能清单自动注入，也不作为任何条件的数据。
+The task creation, model discovery, and workspace tools provided no way to verify that global and host instructions were disabled, capture a complete record of opened files and automatically injected text, or supply an independent judge free from contamination. The blocker was reported to the requesting session before any runs. No experimental commits, randomized assignments, or runs were created. During the audit, the maintainer inspected the README, CHANGELOG, pyproject, test and lint workflows, historical strategy and filter changes, and related tests. Those reads are outside the experiment. The host automatically injected instructions and a skills catalog into the audit task. Those inputs are outside all experiment conditions.
 
-| 条件 | 三次预留记录 | 中位数 |
+| Condition | Three reserved runs | Median |
 | --- | --- | --- |
-| A | 未启动 / 未启动 / 未启动 | 无 |
-| B | 未启动 / 未启动 / 未启动 | 无 |
-| C | 未启动 / 未启动 / 未启动 | 无 |
+| A | Not started / Not started / Not started | None |
+| B | Not started / Not started / Not started | None |
+| C | Not started / Not started / Not started | None |
 
-## 本地验证和交付状态
+## Local verification and delivery status
 
-- Python 3.13.5 无依赖 unittest 跑 64 项，59 通过、5 跳过。Black 14 文件、strict mypy 6 源文件、Bandit bloomfilter 范围 1073 行均通过，Bandit 0 发现。git diff --check 通过。
-- pytest 使用本机已有 bitarray 2.9.2、mmh3 4.1.0，63 通过、6 跳过、1 失败，612 子用例通过。失败为 test_setup_accepts_callable_legacy_endian，在干净 HEAD 快照上复现。这两个依赖版本低于 native extra 声明。尝试从配置的索引装可用版本时无匹配分发。Guava JAR 未提供，未执行实时 Java 集成。
-- 改动为 tests/test_bloomfilter.py 的一条回归和本报告。候选文本及生产代码保留。未推送、合并或发布。
+- The dependency-free unittest suite on Python 3.13.5 ran 64 tests, with 59 passed and 5 skipped. Black (14 files), strict mypy (6 source files), Bandit (1073 lines under bloomfilter, zero findings), and `git diff --check` passed.
+- With the locally available bitarray 2.9.2 and mmh3 4.1.0, pytest reported 63 passed, 6 skipped, 1 failed, and 612 subtests passed. The failing `test_setup_accepts_callable_legacy_endian` test also failed on a clean HEAD snapshot. Both dependencies fall below the declared native extra ranges. The configured index had no matching distributions when installation was attempted. The live Java integration was skipped because no Guava JAR was available.
+- The audit added one regression in `tests/test_bloomfilter.py` and this report. Candidate text and production code were retained. At the close of the original audit, no push, merge, or release had taken place.
