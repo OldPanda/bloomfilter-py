@@ -374,6 +374,12 @@ class BloomFilterTest(unittest.TestCase):
 
         self.assertEqual(bloom_filter.dumps().hex(), "0007000000010145004000280000")
 
+    def test_loaded_guava_murmur128_mitz_32_vector_contains_inserted_key(self) -> None:
+        serialized = bytes.fromhex("0007000000010145004000280000")
+        bloom_filter = BloomFilter.loads(serialized)
+
+        self.assertTrue(bloom_filter.might_contain(0))
+
     def test_guava_funnel_vectors(self) -> None:
         vectors = [
             (
